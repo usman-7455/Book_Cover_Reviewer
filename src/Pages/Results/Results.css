@@ -9,6 +9,75 @@
   overflow-x: hidden;
 }
 
+/* Improved Score Display Styles */
+.overall-score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.score-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff6eb 0%, #f8e7d2 100%);
+  border: 8px solid #8B6F4F;
+  box-shadow: 
+    0 6px 25px rgba(139, 111, 79, 0.3),
+    inset 0 4px 12px rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.score-circle::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+  opacity: 0.7;
+}
+
+.score-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #5C4732;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  line-height: 1;
+  margin-top: -5px;
+}
+
+.score-label {
+  font-size: 1.2rem;
+  color: #8B6F4F;
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+  letter-spacing: 0.5px;
+  margin-top: -10px;
+}
+
+.score-description {
+  font-size: 1.1rem;
+  color: #6b3e1d;
+  font-weight: 500;
+  text-align: center;
+  max-width: 300px;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* Rest of your existing CSS */
 .results-header {
   text-align: center;
   margin-bottom: 3rem;
@@ -35,41 +104,6 @@
   width: 50%;
   height: 2px;
   background: linear-gradient(90deg, transparent, #8B6F4F, transparent);
-}
-
-.overall-score {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 3rem;
-  color: #333;
-}
-
-
-.score-number {
-  font-size: 3rem;
-  font-weight: bold;
-  color: #5C4732;
-  position: relative;
-  z-index: 1;
-}
-
-.score-label {
-  font-size: 1.1rem;
-  color: #8B6F4F;
-  margin-top: -10px;
-  position: relative;
-  z-index: 1;
-}
-
-.overall-score p {
-  margin: 0;
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: #6b3e1d;
-  text-align: center;
-  max-width: 600px;
 }
 
 .chart-toggle-buttons {

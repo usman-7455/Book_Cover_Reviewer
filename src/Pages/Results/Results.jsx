@@ -17,8 +17,9 @@ export default function Results() {
   });
 
   const API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
-  console.log('API_KEY:', import.meta.env.VITE_GEMINI_API_KEY);
-
+    if (!API_KEY) {
+        return <div className="error-message">API Key not found. Please set the VITE_GEMINI_API_KEY environment variable.</div>;
+    }
   const genAI = new GoogleGenerativeAI(API_KEY);
 
   const toggleChart = (chartType) => {
@@ -96,7 +97,7 @@ export default function Results() {
 
       return {
         chartData,
-        overallScore: scores.length > 0 ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : '8.2',
+        overallScore: scores.length > 0 ? (scores.reduce((a, b) => a + b, 0) / scores.length) : 8.2,
         totalCriteria: criteria.length
       };
     } catch (error) {
@@ -123,6 +124,7 @@ export default function Results() {
         For each criterion, provide:
         - A score from 1-10
         - A brief reason (1-2 sentences)
+        - Your improvement suggestions
         - Your confidence percentage (0-100%)
 
         Book Details:
@@ -204,10 +206,10 @@ export default function Results() {
         <h1>📊 Book Cover Analysis</h1>
         <div className="overall-score">
           <div className="score-circle">
-            <span className="score-number" style={{ color: 'black' }}>{parsedData.overallScore}</span>
-            <span className="score-label">/ 10</span>
+            <span className="score-number">{parsedData.overallScore.toFixed(1)}</span>
+            <span className="score-label">out of 10</span>
           </div>
-          <p>Overall Score</p>
+          {/* <p className="score-description">Based on {parsedData.totalCriteria} evaluation criteria</p> */}
         </div>
       </div>
 
